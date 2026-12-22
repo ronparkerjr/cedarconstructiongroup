@@ -243,6 +243,10 @@ p+p{margin-top:.85em}
 .cols{display:grid;grid-template-columns:5fr 7fr;gap:1.5rem clamp(2rem,5vw,5.5rem);align-items:start}
 .cols.even{grid-template-columns:1fr 1fr}
 .cols .stick{position:sticky;top:7rem}
+/* Photo that fills the column under a heading, down to the end of the text beside it */
+.cols .fill{align-self:stretch;display:flex;flex-direction:column;gap:clamp(1.25rem,2vw,2rem)}
+.fill .pic{position:relative;flex:1;min-height:16rem}
+.fill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% 50%}
 .cols h2+p,.cols h2+.btn{margin-top:1rem}
 .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14.5rem),1fr));column-gap:2rem}
 .rows li{border-top:1px solid var(--line);padding-block:.62rem;font:400 clamp(1.05rem,1.2vw,1.15rem)/1.35 var(--display);letter-spacing:-.012em;color:var(--bark)}
@@ -353,6 +357,7 @@ legend{font:400 clamp(1.25rem,1.7vw,1.5rem)/1.3 var(--display);letter-spacing:-.
   .intro,.reviews,.area .wrap,.cols,.cols.even,.contact,.where .wrap,.quote .wrap{display:grid;grid-template-columns:minmax(0,1fr)}
   .intro h2,.intro div{grid-column:1}
   .cols .stick{position:static}
+  .fill .pic{flex:none;min-height:0;aspect-ratio:16/10}
   .lap,.lap.flip{display:flex;flex-direction:column;align-items:stretch}
   .lap .pic,.lap.flip .pic{order:-1;padding:0 var(--gut);margin-bottom:-2.5rem}
   .lap .pic img,.glow{aspect-ratio:16/10}
