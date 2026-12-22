@@ -149,6 +149,32 @@ p+p{margin-top:.85em}
 .lap.flip .panel{grid-area:1/6/2/13;padding-inline:clamp(1.5rem,13vw,14rem) var(--gut)}
 .lap.flip .pic{grid-area:1/1/2/7;padding:0 0 0 var(--gut)}
 .lap .panel.cedar{background:var(--cedar)}
+/* hardscaping photo: the fire is lit, then the steps, then the house */
+@property --a{syntax:"<percentage>";inherits:false;initial-value:0%}
+@property --b{syntax:"<percentage>";inherits:false;initial-value:0%}
+@property --c{syntax:"<percentage>";inherits:false;initial-value:0%}
+@property --d{syntax:"<percentage>";inherits:false;initial-value:0%}
+@property --e{syntax:"<percentage>";inherits:false;initial-value:0%}
+.glow{position:relative;overflow:hidden;aspect-ratio:6/5;background:var(--bark)}
+.glow-in{position:absolute;top:0;left:43%;height:100%;aspect-ratio:1717/916;transform:translateX(-43%)}
+.lap .pic .glow img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;clip-path:none!important;scale:1!important}
+.glow .on{--a:30%;--b:17%;--c:17%;--d:34%;--e:190%;-webkit-mask:radial-gradient(circle at 44.6% 79%,#000 calc(var(--a)*.55),transparent var(--a)),radial-gradient(circle at 69.3% 80%,#000 calc(var(--b)*.55),transparent var(--b)),radial-gradient(circle at 72.7% 66%,#000 calc(var(--c)*.55),transparent var(--c)),radial-gradient(circle at 70% 43%,#000 calc(var(--d)*.55),transparent var(--d)),radial-gradient(circle at 36.5% 50%,#000 calc(var(--e)*.55),transparent var(--e));mask:radial-gradient(circle at 44.6% 79%,#000 calc(var(--a)*.55),transparent var(--a)),radial-gradient(circle at 69.3% 80%,#000 calc(var(--b)*.55),transparent var(--b)),radial-gradient(circle at 72.7% 66%,#000 calc(var(--c)*.55),transparent var(--c)),radial-gradient(circle at 70% 43%,#000 calc(var(--d)*.55),transparent var(--d)),radial-gradient(circle at 36.5% 50%,#000 calc(var(--e)*.55),transparent var(--e))}
+.js .pic .glow.lit .on{transition:--a 1.5s .2s ease-out,--b .8s 1.4s ease-out,--c .8s 2s ease-out,--d 1.2s 2.6s ease-out,--e 2.6s 3.1s ease-in-out}
+.js .glow:not(.lit) .on{--a:0%;--b:0%;--c:0%;--d:0%;--e:0%}
+.fire{position:absolute;inset:0;pointer-events:none;transition:opacity 1.2s .5s}
+.js .glow:not(.lit) .fire{opacity:0}
+.flame{position:absolute;inset:0;background:url(../img/farmhouse-twilight.webp) 0 0/100% 100%;-webkit-mask:radial-gradient(ellipse 2.1% 5.4% at 43.7% 77.6%,#000 45%,transparent);mask:radial-gradient(ellipse 2.1% 5.4% at 43.7% 77.6%,#000 45%,transparent);transform-origin:43.7% 81%;animation:lick 1.9s infinite ease-in-out}
+.flame.b{-webkit-mask-image:radial-gradient(ellipse 2.1% 5.4% at 46.4% 77.6%,#000 45%,transparent);mask-image:radial-gradient(ellipse 2.1% 5.4% at 46.4% 77.6%,#000 45%,transparent);transform-origin:46.4% 81%;animation-duration:1.5s;animation-delay:-.7s}
+.warm{position:absolute;left:44.8%;top:78%;width:38%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgb(255 160 60/.4),rgb(255 120 30/.13) 50%,transparent);mix-blend-mode:screen;animation:flick 3.7s infinite}
+.ember{position:absolute;left:44.6%;top:76%;width:max(9px,.75%);aspect-ratio:1;background:radial-gradient(closest-side,#fff3d0 24%,rgb(255 150 50/.8) 42%,transparent);opacity:0;animation:ember 4.6s infinite ease-out}
+.ember:nth-of-type(5){left:43.6%;--x:-1.1rem;animation-delay:-1.3s;animation-duration:5.4s}
+.ember:nth-of-type(6){left:46%;--x:1.5rem;animation-delay:-2.6s}
+.ember:nth-of-type(7){left:45.2%;--x:-.5rem;animation-delay:-3.5s;animation-duration:6.1s}
+.ember:nth-of-type(8){left:46.6%;--x:.4rem;animation-delay:-.6s;animation-duration:5s}
+.ember:nth-of-type(9){left:43.9%;--x:1.9rem;animation-delay:-4.4s;animation-duration:6.8s}
+@keyframes lick{0%,100%{transform:none;filter:none}22%{transform:scale(.97,1.16) skewX(-3deg);filter:brightness(1.12)}45%{transform:scale(1.03,.95) skewX(2deg)}68%{transform:scale(.96,1.22) skewX(4deg);filter:brightness(1.18)}84%{transform:scale(1.02,1.04) skewX(-2deg)}}
+@keyframes ember{0%{opacity:0;transform:none}12%{opacity:1}75%{opacity:.8}100%{opacity:0;transform:translate(var(--x,.8rem),-8rem)}}
+
 .pic{overflow:hidden}
 
 /* quote */
@@ -331,7 +357,7 @@ legend{font:400 clamp(1.25rem,1.7vw,1.5rem)/1.3 var(--display);letter-spacing:-.
   .cols .stick{position:static}
   .lap,.lap.flip{display:flex;flex-direction:column;align-items:stretch}
   .lap .pic,.lap.flip .pic{order:-1;padding:0 var(--gut);margin-bottom:-2.5rem}
-  .lap .pic img{aspect-ratio:16/10}
+  .lap .pic img,.glow{aspect-ratio:16/10}
   .lap .panel,.lap.flip .panel{padding:4.2rem var(--gut) 2.2rem}
   .ph{display:flex;flex-direction:column;padding-top:6rem;background:linear-gradient(transparent 78%,var(--cedar) 0)}
   .ph::before{display:none}
@@ -367,5 +393,6 @@ legend{font:400 clamp(1.25rem,1.7vw,1.5rem)/1.3 var(--display);letter-spacing:-.
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
   .scene .on{--lit:105%}
+  .flame,.ember{display:none}.warm{animation:none}
   .js .pic:not(.ph .pic) img{clip-path:none;scale:1}
 }

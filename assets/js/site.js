@@ -39,6 +39,11 @@
   const lights = $('.scene .on');
   if (lights) setTimeout(() => { lights.style.animation = 'none'; lights.style.webkitMaskImage = lights.style.maskImage = 'none'; }, 3400);
 
+  // Hardscaping photo: light it once most of it is in view
+  $$('.glow').forEach(g => new IntersectionObserver((es, ob) => {
+    if (es[es.length - 1].isIntersecting) { g.classList.add('lit'); ob.disconnect(); }
+  }, { threshold: .6 }).observe(g));
+
   // House drawing. p runs 0–5: one unit per service, in the order a house is built.
   const painter = svg => {
     const parts = $$('[data-fx]', svg).map(el => ({ el, fx: el.dataset.fx, a: +el.dataset.a, b: +el.dataset.b, last: -1 }));
