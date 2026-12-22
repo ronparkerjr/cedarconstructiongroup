@@ -49,27 +49,56 @@
     if (calm) paint(5);
     else {
       seq.classList.add('live');
-      const items = $$('.steps li', seq), btns = $$('.rail button', seq);
-      const span = () => seq.offsetHeight - innerHeight;
-      let queued = false;
-      const run = () => {
-        queued = false;
-        const p = clamp(-seq.getBoundingClientRect().top / span()) * 5.25;
-        const n = Math.min(4, Math.floor(p));
-        paint(p);
+      const items = $$('.steps li', seq), btns = $$('.rail button', seq), rail = $('.rail', seq);
+      const ctl = document.createElement('button');
+      ctl.type = 'button'; ctl.className = 'ctl'; rail.append(ctl);
+
+      const UNIT = 2900;  // ms per stage
+      const BUILD = .68;  // share of each stage spent building; the rest holds so it can be read
+      let t = 0, stop = 5, playing = true, seen = false, over = false, raf = 0, prev = 0;
+
+      const show = () => {
+        const n = Math.min(4, Math.floor(t)), k = t - n;
+        paint(n + Math.min(1, k / BUILD) * .999);
         items.forEach((li, i) => li.classList.toggle('on', i === n));
         btns.forEach((b, i) => {
           b.classList.toggle('on', i === n);
-          b.style.setProperty('--p', clamp(p - i));
+          b.style.setProperty('--p', clamp(t - i));
           i === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
         });
+        ctl.textContent = playing ? 'Pause' : t >= 5 ? 'Replay' : 'Play';
       };
-      const ask = () => { if (!queued) { queued = true; requestAnimationFrame(run); } };
-      addEventListener('scroll', ask, { passive: true });
-      addEventListener('resize', ask);
-      btns.forEach((b, i) => b.addEventListener('click', () =>
-        scrollTo({ top: seq.offsetTop + span() * (i + .82) / 5.25 })));
-      run();
+      const tick = now => {
+        raf = 0;
+        if (!playing || !seen) return;
+        // Hold the text still while someone is reaching for its link
+        if (!over) t = Math.min(stop, t + Math.min(100, now - prev) / UNIT);
+        prev = now;
+        if (t >= stop) { playing = false; if (stop < 5) t = stop - .001; }
+        show();
+        run();
+      };
+      const run = () => { if (playing && seen && !raf) raf = requestAnimationFrame(tick); };
+      const start = () => { playing = true; prev = performance.now(); show(); run(); };
+
+      ctl.addEventListener('click', () => {
+        if (playing) { playing = false; show(); return; }
+        if (t >= 5) t = 0;
+        stop = 5; start();
+      });
+      btns.forEach((b, i) => b.addEventListener('click', () => { t = i; stop = i + 1; start(); }));
+      $$('.steps a', seq).forEach(a => {
+        a.addEventListener('pointerenter', e => { over = e.pointerType === 'mouse'; });
+        a.addEventListener('pointerleave', () => { over = false; });
+        a.addEventListener('focus', () => { over = a.matches(':focus-visible'); });
+        a.addEventListener('blur', () => { over = false; });
+      });
+
+      new IntersectionObserver(es => {
+        seen = es[es.length - 1].isIntersecting;
+        if (seen) { prev = performance.now(); run(); }
+      }, { threshold: .4 }).observe($('.art', seq));
+      show();
     }
   }
 
