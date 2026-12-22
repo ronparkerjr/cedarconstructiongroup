@@ -255,7 +255,8 @@ p+p{margin-top:1.1em}
 .contact{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(3rem,5vw,5.5rem);align-items:start}
 .formbox{background:var(--paper);padding:clamp(1.5rem,4vw,3.75rem);border-top:5px solid var(--red)}
 .ask{display:grid;gap:2.6rem}
-.ask h2,.done h2{font-size:clamp(2rem,3.5vw,3.2rem)}
+.first{padding-top:clamp(6.5rem,9vw,8.5rem)}
+.ask h1,.done h2{line-height:1.06;letter-spacing:-.028em;font-size:clamp(2rem,3.5vw,3.2rem)}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{font:400 clamp(1.25rem,1.7vw,1.5rem)/1.3 var(--display);letter-spacing:-.015em;color:var(--bark);padding:0;margin-bottom:1.1rem}
 .ask small{font:400 1rem var(--sans);letter-spacing:0;color:var(--muted)}
