@@ -99,6 +99,7 @@ p+p{margin-top:.85em}
 .intro div{grid-column:6/13}
 .rating{display:inline-flex;align-items:center;gap:.8rem;margin-top:1.1rem;text-decoration:none;font-weight:600}
 .rating:hover span:last-child{text-decoration:underline;text-underline-offset:.3em}
+.badge{display:block;width:min(100%,21rem);margin-top:1.3rem;transition:translate .35s var(--ease)}.badge:hover{translate:0 -3px}
 .stars{color:var(--red);letter-spacing:.12em}
 
 /* build sequence */
