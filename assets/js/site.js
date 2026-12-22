@@ -43,93 +43,104 @@
     });
   };
 
+  // Plays the build from bare ground to finished home, with a button on the picture.
+  // onStep(n, t) runs on every frame: n is the current stage (0-4), t the exact position (0-5).
+  // own is the stage to linger on, for pages about a single trade.
+  const player = (house, onStep, own = -1) => {
+    const UNIT = 2200;  // ms per stage
+    const BUILD = .68;  // share of each stage spent building; the rest holds so it can be read
+    const LINGER = 2000;  // extra ms on a picked stage, before carrying on
+    const paint = painter(house);
+    const stage = document.createElement('div'), ctl = document.createElement('button');
+    stage.className = 'stage'; house.replaceWith(stage);
+    ctl.type = 'button'; ctl.innerHTML = '<i aria-hidden="true"></i><span></span>';
+    stage.append(house, ctl);
+
+    let t = 0, playing = true, seen = false, over = false, raf = 0, prev = 0, pick = own, wait = own < 0 ? 0 : LINGER;
+
+    const show = () => {
+      const n = Math.min(4, Math.floor(t));
+      paint(n + Math.min(1, (t - n) / BUILD) * .999);
+      onStep(n, t);
+      const state = playing && seen ? 'pause' : t >= 5 ? 'again' : 'play';
+      if (ctl.className !== 'ctl ' + state) {
+        ctl.className = 'ctl ' + state;
+        $('span', ctl).textContent = { pause: 'Pause', again: 'Watch it again', play: 'Watch it get built' }[state];
+      }
+    };
+    const tick = now => {
+      raf = 0;
+      if (!playing || !seen) return;
+      const real = now - prev, dt = Math.min(100, real);
+      prev = now;
+      if (!over) {
+        const next = t + dt / UNIT;
+        if (wait > 0 && pick < 4 && t < pick + 1 && next >= pick + 1) { wait -= real; t = pick + .999; }
+        else t = Math.min(5, next);
+      }
+      if (t >= 5) playing = false;
+      show();
+      run();
+    };
+    const run = () => { if (playing && seen && !raf) raf = requestAnimationFrame(tick); };
+    const start = () => { playing = seen = true; prev = performance.now(); show(); run(); };
+
+    ctl.addEventListener('click', () => {
+      if (playing && seen) { playing = false; show(); return; }
+      if (t >= 5) { t = 0; pick = own; wait = own < 0 ? 0 : LINGER; }
+      start();
+    });
+    new IntersectionObserver(es => {
+      // Start only once the whole house is in view; pause when most of it has gone
+      const r = es[es.length - 1].intersectionRatio;
+      seen = r >= .85 || (seen && r > .3);
+      prev = performance.now(); show(); run();
+    }, { threshold: [.3, .85], rootMargin: '-60px 0px 0px' }).observe(stage);
+    show();
+    return {
+      jump: i => { t = pick = i; wait = LINGER; start(); },
+      hold: v => { over = v; },
+    };
+  };
+
+  // Home page: the services change alongside the build
   const seq = $('.seq');
   if (seq) {
-    const paint = painter($('.house', seq));
-    if (calm) paint(5);
+    const house = $('.house', seq);
+    if (calm) painter(house)(5);
     else {
       seq.classList.add('live');
-      const items = $$('.steps li', seq), btns = $$('.rail button', seq), house = $('.house', seq);
-      const stage = document.createElement('div'), ctl = document.createElement('button');
-      stage.className = 'stage'; house.replaceWith(stage);
-      ctl.type = 'button'; ctl.innerHTML = '<i aria-hidden="true"></i><span></span>';
-      stage.append(house, ctl);
-
-      const UNIT = 2200;  // ms per stage
-      const BUILD = .68;  // share of each stage spent building; the rest holds so it can be read
-      const LINGER = 2000;  // extra ms on a stage someone picked, before carrying on
-      let t = 0, playing = true, seen = false, over = false, raf = 0, prev = 0, pick = -1, wait = 0;
-
-      const show = () => {
-        const n = Math.min(4, Math.floor(t)), k = t - n;
-        paint(n + Math.min(1, k / BUILD) * .999);
+      const items = $$('.steps li', seq), btns = $$('.rail button', seq);
+      const play = player(house, (n, t) => {
         items.forEach((li, i) => li.classList.toggle('on', i === n));
         btns.forEach((b, i) => {
           b.classList.toggle('on', i === n);
           b.style.setProperty('--p', clamp(t - i));
           i === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
         });
-        const state = playing && seen ? 'pause' : t >= 5 ? 'again' : 'play';
-        if (ctl.className !== 'ctl ' + state) {
-          ctl.className = 'ctl ' + state;
-          $('span', ctl).textContent = { pause: 'Pause', again: 'Watch it again', play: 'Watch it get built' }[state];
-        }
-      };
-      const tick = now => {
-        raf = 0;
-        if (!playing || !seen) return;
-        const real = now - prev, dt = Math.min(100, real);
-        prev = now;
-        // Hold still while someone is reaching for the link in the text
-        if (!over) {
-          const next = t + dt / UNIT;
-          if (wait > 0 && next >= pick + 1) { wait -= real; t = pick + .999; }
-          else t = Math.min(5, next);
-        }
-        if (t >= 5) playing = false;
-        show();
-        run();
-      };
-      const run = () => { if (playing && seen && !raf) raf = requestAnimationFrame(tick); };
-      const start = () => { playing = seen = true; prev = performance.now(); show(); run(); };
-
-      ctl.addEventListener('click', () => {
-        if (playing && seen) { playing = false; show(); return; }
-        if (t >= 5) t = 0;
-        wait = 0; start();
       });
       // Picking a service jumps to its stage, then the build carries on to the finished home
-      btns.forEach((b, i) => b.addEventListener('click', () => { t = pick = i; wait = LINGER; start(); }));
+      btns.forEach((b, i) => b.addEventListener('click', () => play.jump(i)));
+      // Hold still while someone is reaching for the link in the text
       $$('.steps a', seq).forEach(a => {
-        a.addEventListener('pointerenter', e => { over = e.pointerType === 'mouse'; });
-        a.addEventListener('pointerleave', () => { over = false; });
-        a.addEventListener('focus', () => { over = a.matches(':focus-visible'); });
-        a.addEventListener('blur', () => { over = false; });
+        a.addEventListener('pointerenter', e => play.hold(e.pointerType === 'mouse'));
+        a.addEventListener('pointerleave', () => play.hold(false));
+        a.addEventListener('focus', () => play.hold(a.matches(':focus-visible')));
+        a.addEventListener('blur', () => play.hold(false));
       });
-
-      new IntersectionObserver(es => {
-        // Start only once the whole house is in view; pause when most of it has gone
-        const r = es[es.length - 1].intersectionRatio;
-        seen = r >= .85 || (seen && r > .3);
-        prev = performance.now(); show(); run();
-      }, { threshold: [.3, .85], rootMargin: '-60px 0px 0px' }).observe(stage);
-      show();
     }
   }
 
-  // Service pages: build the house up to this trade when it scrolls into view
-  $$('[data-build]').forEach(svg => {
-    const paint = painter(svg), end = +svg.dataset.build;
-    if (calm) return paint(end);
-    paint(0);
-    new IntersectionObserver((es, ob) => {
-      if (!es[0].isIntersecting) return;
-      ob.disconnect();
-      const t0 = performance.now(), ms = 900 + end * 550;
-      const tick = t => { const k = clamp((t - t0) / ms); paint(end * k); if (k < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    }, { threshold: .3 }).observe(svg);
-  });
+  // Service pages: same build, lingering on this page's trade
+  const where = $('.where');
+  if (where) {
+    const house = $('.house', where), links = $$('.crumbs a', where);
+    if (calm) painter(house)(5);
+    else player(house, (n, t) => links.forEach((l, i) => {
+      l.classList.toggle('now', i === n && t < 5);
+      l.style.setProperty('--p', clamp(t - i));
+    }), links.findIndex(l => l.hasAttribute('aria-current')));
+  }
 
   // Service-area map
   const map = $('.map');
