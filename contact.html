@@ -14,9 +14,9 @@
 <link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preload" href="assets/fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,16 +31,20 @@
 <a class="tel" href="tel:+12075588524">(207) 558-8524</a><a class="btn " href="contact.html">Request an Estimate</a></dialog>
 <main id="main">
 <section class="ph"><div class="txt"><h1>Start your project</h1><p class="lead">Serving Southern Maine and New Hampshire. Call us or email us, and we will come to you.</p><div class="actions"><a class="btn " href="tel:+12075588524">(207) 558-8524</a></div></div><div class="pic"><img src="assets/img/jobsite-discussion.webp" srcset="assets/img/jobsite-discussion-800.webp 800w, assets/img/jobsite-discussion.webp 1800w" sizes="(max-width:56rem) 100vw, 50vw" width="1800" height="949" alt="Two builders in hard hats and orange vests discussing work on site" fetchpriority="high"></div></section>
-<section class="sec"><div class="wrap contact"><div><h2>Tell us what you’re planning</h2><form>
-<label>Name<input name="Name" autocomplete="name" required></label>
-<label>Email<input name="Email" type="email" autocomplete="email" required></label>
-<label>Phone number<input name="Phone" type="tel" autocomplete="tel" required></label>
-<label>Type of project<select name="Type of project" required><option value="">Choose one</option><option>Custom Homes</option><option>Home Renovations</option><option>Roofing</option><option>Excavation and Earthwork</option><option>Hardscaping</option><option>Something else</option></select></label>
-<label class="full">Desired timeline <small>(optional)</small><input name="Desired timeline"></label>
-<label class="full">Message <small>(optional)</small><textarea name="Message"></textarea></label>
-<label class="check full"><input type="checkbox" name="Updates" value="yes">Sign up for our email list for updates, promotions, and more.</label>
-<div class="full"><button class="btn" type="submit">Continue in email</button><p style="margin-top:1rem;color:var(--muted)">This opens a message in your email app with your details filled in.</p></div>
-<p class="status full" role="status"></p></form></div>
+<section class="sec linen"><div class="wrap contact"><div class="formbox">
+<!-- Form delivery: put your form service address in data-endpoint (Formspree, Web3Forms, etc.). While it is empty, the form opens a pre-filled email instead. -->
+<form class="ask" data-endpoint="" action="mailto:info@cedarconstructiongroup.com" method="post" enctype="text/plain">
+<h2>Tell us what you’re planning</h2>
+<fieldset aria-describedby="type-err"><legend>What type of project is it?</legend><div class="tiles"><label class="tile"><input type="radio" name="Type of project" value="Custom Homes" required><img src="assets/img/home-twilight-exterior-800.webp" alt="" width="800" height="600" loading="lazy"><span>Custom Homes</span></label><label class="tile"><input type="radio" name="Type of project" value="Home Renovations" required><img src="assets/img/kitchen-white-oak-800.webp" alt="" width="800" height="600" loading="lazy"><span>Home Renovations</span></label><label class="tile"><input type="radio" name="Type of project" value="Roofing" required><img src="assets/img/craftsman-home-800.webp" alt="" width="800" height="600" loading="lazy"><span>Roofing</span></label><label class="tile"><input type="radio" name="Type of project" value="Excavation and Earthwork" required><img src="assets/img/site-grading-800.webp" alt="" width="800" height="600" loading="lazy"><span>Excavation &amp; Earthwork</span></label><label class="tile"><input type="radio" name="Type of project" value="Hardscaping" required><img src="assets/img/patio-fire-pit-800.webp" alt="" width="800" height="600" loading="lazy"><span>Hardscaping</span></label><label class="tile"><input type="radio" name="Type of project" value="Something else" required><img src="assets/img/plans-and-levels-800.webp" alt="" width="800" height="600" loading="lazy"><span>Something else</span></label></div><p class="err" id="type-err" data-msg="Choose the type of project."></p></fieldset>
+<fieldset><legend>When would you like to start? <small>(optional)</small></legend><div class="chips"><label class="chip"><input type="radio" name="Desired timeline" value="As soon as possible"><span>As soon as possible</span></label><label class="chip"><input type="radio" name="Desired timeline" value="Within 3 months"><span>Within 3 months</span></label><label class="chip"><input type="radio" name="Desired timeline" value="3 to 6 months"><span>3 to 6 months</span></label><label class="chip"><input type="radio" name="Desired timeline" value="6 months or more"><span>6 months or more</span></label><label class="chip"><input type="radio" name="Desired timeline" value="Just exploring"><span>Just exploring</span></label></div></fieldset>
+<div class="fields"><div class="field"><label for="name">Name</label><input id="name" name="Name" autocomplete="name" aria-describedby="name-err" required><p class="err" id="name-err" data-msg="Enter your name."></p></div><div class="field"><label for="phone">Phone number</label><input id="phone" name="Phone" type="tel" autocomplete="tel" aria-describedby="phone-err" required><p class="err" id="phone-err" data-msg="Enter a phone number we can reach you on."></p></div><div class="field"><label for="email">Email</label><input id="email" name="Email" type="email" autocomplete="email" aria-describedby="email-err" required><p class="err" id="email-err" data-msg="Enter an email address, like name@example.com."></p></div><div class="field"><label for="project-town">Project town <small>(optional)</small></label><input id="project-town" name="Project town" autocomplete="address-level2"></div>
+<div class="field full"><label for="message">Tell us about the project <small>(optional)</small></label><textarea id="message" name="Message"></textarea></div></div>
+<label class="check"><input type="checkbox" name="Updates" value="Yes">Sign up for our email list for updates, promotions, and more.</label>
+<div class="trap" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<div class="send"><button class="btn" type="submit">Send your request</button><p class="status" role="status"></p></div>
+</form>
+<div class="done" tabindex="-1" hidden><h2></h2><p class="lead"></p><dl></dl><p>Prefer to talk now? Call <a href="tel:+12075588524">(207) 558-8524</a>.</p><button class="btn dark" type="button">Edit or send another</button></div>
+</div>
 <div class="reach"><h2 style="font-size:clamp(1.7rem,2.6vw,2.4rem);margin-bottom:1.4rem">Better yet, see us in person</h2><p style="margin-bottom:1.6rem">Call us or email us and we will come to you.</p><a class="big" href="tel:+12075588524">(207) 558-8524</a><a class="mail" href="mailto:info@cedarconstructiongroup.com">info@cedarconstructiongroup.com</a>
 <h3>Hours</h3><table><tr><th scope="row">Monday</th><td>9:00 am – 5:00 pm</td></tr><tr><th scope="row">Tuesday</th><td>9:00 am – 5:00 pm</td></tr><tr><th scope="row">Wednesday</th><td>9:00 am – 5:00 pm</td></tr><tr><th scope="row">Thursday</th><td>9:00 am – 5:00 pm</td></tr><tr><th scope="row">Friday</th><td>9:00 am – 5:00 pm</td></tr><tr><th scope="row">Saturday</th><td>Closed</td></tr><tr><th scope="row">Sunday</th><td>Closed</td></tr></table>
 <h3>Connect with us</h3><div class="links"><a class="more" href="https://www.facebook.com/p/Cedar-Construction-Group-61576490695603/">Facebook</a><a class="more" href="https://www.instagram.com/cedarconstructiongroup/">Instagram</a></div></div></div></section>

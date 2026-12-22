@@ -103,20 +103,75 @@
     });
   }
 
-  // Contact form: opens a pre-filled email. Swap for a form service at launch.
-  const form = $('form');
-  if (form) form.addEventListener('submit', e => {
-    e.preventDefault();
-    const d = new FormData(form);
-    const body = ['Name', 'Email', 'Phone', 'Type of project', 'Desired timeline', 'Message']
-      .filter(k => d.get(k)).map(k => `${k}: ${d.get(k)}`);
-    if (d.get('Updates')) body.push('Please add me to the email list.');
-    location.href = `mailto:info@cedarconstructiongroup.com?subject=${encodeURIComponent('Project inquiry: ' + d.get('Type of project'))}&body=${encodeURIComponent(body.join('\n'))}`;
-    $('.status').textContent = 'Your email app should now be open with your details filled in. Press send there to reach us. If nothing opened, call (207) 558-8524.';
-  });
-})();
-// Preselect the project type when arriving from a service page
-(() => {
-  const type = new URLSearchParams(location.search).get('type'), sel = document.querySelector('form select');
-  if (type && sel) [...sel.options].forEach(o => { if (o.text === type) o.selected = true; });
+  // Contact form. Set data-endpoint on the form to send through a form service;
+  // while it is empty, submitting opens a pre-filled email instead.
+  const form = $('.ask');
+  if (form) {
+    const done = $('.done'), btn = $('.btn', form), status = $('.status', form), endpoint = form.dataset.endpoint;
+    const req = $$('[required]', form).filter((el, i, all) => all.findIndex(o => o.name === el.name) === i);
+    const group = el => form.elements[el.name];
+    form.noValidate = true;
+    const note = endpoint ? '' : 'This opens your email app with everything filled in.';
+    status.textContent = note;
+
+    const type = new URLSearchParams(location.search).get('type');
+    $$('[name="Type of project"]', form).forEach(r => { if (r.value === type) r.checked = true; });
+
+    const check = el => {
+      const radio = el.type === 'radio';
+      const ok = radio ? !!group(el).value : !!el.value.trim() && el.validity.valid;
+      const err = document.getElementById(radio ? 'type-err' : el.getAttribute('aria-describedby'));
+      err.textContent = ok ? '' : err.dataset.msg;
+      if (!radio) el.setAttribute('aria-invalid', !ok);
+      return ok;
+    };
+    let tried = false;
+    form.addEventListener('input', e => {
+      const el = req.find(r => r.name === e.target.name);
+      if (tried && el) check(el);
+    });
+
+    const finish = (title, text, rows) => {
+      $('h2', done).textContent = title;
+      $('.lead', done).textContent = text;
+      $('dl', done).replaceChildren(...rows.map(([k, v]) => {
+        const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = k; dd.textContent = v; row.append(dt, dd); return row;
+      }));
+      form.hidden = true; done.hidden = false;
+      done.focus({ preventScroll: true });
+      scrollTo({ top: done.parentElement.getBoundingClientRect().top + scrollY - 110 });
+    };
+    $('.btn', done).addEventListener('click', () => { done.hidden = true; form.hidden = false; form.elements.Name.focus(); });
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (btn.disabled) return;
+      tried = true; status.textContent = note;
+      const bad = req.filter(el => !check(el));
+      if (bad.length) { bad[0].focus(); return; }
+      const data = new FormData(form);
+      if (data.get('_gotcha')) return;
+      const rows = [...data].filter(([k, v]) => k[0] !== '_' && v.trim()).map(([k, v]) => [k === 'Updates' ? 'Email list' : k, v]);
+      const subject = `Project inquiry: ${data.get('Type of project')}`;
+      const first = data.get('Name').trim().split(/\s+/)[0];
+
+      if (!endpoint) {
+        location.href = `mailto:info@cedarconstructiongroup.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(rows.map(r => r.join(': ')).join('\r\n'))}`;
+        finish('One last step', 'Your email app should now be open with these details filled in. Press send there and we’ll have your request.', rows);
+        return;
+      }
+      data.append('subject', subject);
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const r = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!r.ok) throw new Error(r.status);
+        finish(`Thank you, ${first}`, 'Your request is on its way to our team. Here is what you sent.', rows);
+        form.reset(); tried = false;
+      } catch {
+        status.textContent = 'Your request didn’t send. Your details are still here, so please try again, or call (207) 558-8524.';
+      }
+      btn.disabled = false; btn.textContent = 'Send your request';
+    });
+  }
 })();

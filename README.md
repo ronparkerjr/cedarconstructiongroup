@@ -12,5 +12,5 @@ Plain HTML, CSS and JavaScript. There is no build step: edit a file, push to `ma
 ## Before launch
 
 - Remove the `noindex` meta tag from each page and update `robots.txt`.
-- Connect the contact form to a form service. It currently opens a pre-filled email.
+- Connect the contact form: create a form with a service such as Formspree and paste its address into `data-endpoint` in `contact.html`. Until then the form opens a pre-filled email.
 - Point the `og:image` address at the final domain.
