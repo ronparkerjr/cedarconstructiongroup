@@ -49,13 +49,16 @@
     if (calm) paint(5);
     else {
       seq.classList.add('live');
-      const items = $$('.steps li', seq), btns = $$('.rail button', seq), rail = $('.rail', seq);
-      const ctl = document.createElement('button');
-      ctl.type = 'button'; ctl.className = 'ctl'; rail.append(ctl);
+      const items = $$('.steps li', seq), btns = $$('.rail button', seq), house = $('.house', seq);
+      const stage = document.createElement('div'), ctl = document.createElement('button');
+      stage.className = 'stage'; house.replaceWith(stage);
+      ctl.type = 'button'; ctl.innerHTML = '<i aria-hidden="true"></i><span></span>';
+      stage.append(house, ctl);
 
       const UNIT = 2200;  // ms per stage
       const BUILD = .68;  // share of each stage spent building; the rest holds so it can be read
-      let t = 0, stop = 5, playing = true, seen = false, over = false, raf = 0, prev = 0;
+      const LINGER = 2000;  // extra ms on a stage someone picked, before carrying on
+      let t = 0, playing = true, seen = false, over = false, raf = 0, prev = 0, pick = -1, wait = 0;
 
       const show = () => {
         const n = Math.min(4, Math.floor(t)), k = t - n;
@@ -66,27 +69,37 @@
           b.style.setProperty('--p', clamp(t - i));
           i === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
         });
-        ctl.textContent = playing ? 'Pause' : t >= 5 ? 'Replay' : 'Play';
+        const state = playing && seen ? 'pause' : t >= 5 ? 'again' : 'play';
+        if (ctl.className !== 'ctl ' + state) {
+          ctl.className = 'ctl ' + state;
+          $('span', ctl).textContent = { pause: 'Pause', again: 'Watch it again', play: 'Watch it get built' }[state];
+        }
       };
       const tick = now => {
         raf = 0;
         if (!playing || !seen) return;
-        // Hold the text still while someone is reaching for its link
-        if (!over) t = Math.min(stop, t + Math.min(100, now - prev) / UNIT);
+        const real = now - prev, dt = Math.min(100, real);
         prev = now;
-        if (t >= stop) { playing = false; if (stop < 5) t = stop - .001; }
+        // Hold still while someone is reaching for the link in the text
+        if (!over) {
+          const next = t + dt / UNIT;
+          if (wait > 0 && next >= pick + 1) { wait -= real; t = pick + .999; }
+          else t = Math.min(5, next);
+        }
+        if (t >= 5) playing = false;
         show();
         run();
       };
       const run = () => { if (playing && seen && !raf) raf = requestAnimationFrame(tick); };
-      const start = () => { playing = true; prev = performance.now(); show(); run(); };
+      const start = () => { playing = seen = true; prev = performance.now(); show(); run(); };
 
       ctl.addEventListener('click', () => {
-        if (playing) { playing = false; show(); return; }
+        if (playing && seen) { playing = false; show(); return; }
         if (t >= 5) t = 0;
-        stop = 5; start();
+        wait = 0; start();
       });
-      btns.forEach((b, i) => b.addEventListener('click', () => { t = i; stop = i + 1; start(); }));
+      // Picking a service jumps to its stage, then the build carries on to the finished home
+      btns.forEach((b, i) => b.addEventListener('click', () => { t = pick = i; wait = LINGER; start(); }));
       $$('.steps a', seq).forEach(a => {
         a.addEventListener('pointerenter', e => { over = e.pointerType === 'mouse'; });
         a.addEventListener('pointerleave', () => { over = false; });
@@ -95,9 +108,11 @@
       });
 
       new IntersectionObserver(es => {
-        seen = es[es.length - 1].isIntersecting;
-        if (seen) { prev = performance.now(); run(); }
-      }, { threshold: .4 }).observe($('.art', seq));
+        // Start only once the whole house is in view; pause when most of it has gone
+        const r = es[es.length - 1].intersectionRatio;
+        seen = r >= .85 || (seen && r > .3);
+        prev = performance.now(); show(); run();
+      }, { threshold: [.3, .85], rootMargin: '-60px 0px 0px' }).observe(stage);
       show();
     }
   }
