@@ -454,6 +454,39 @@ legend{font:400 clamp(1.25rem,1.7vw,1.5rem)/1.3 var(--display);letter-spacing:-.
   .art-scroll{overflow-x:auto;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut)}
   .section-art{width:52rem;max-width:none}
 }
+/* comfortable tap areas on tablets and phones */
+@media (max-width:72rem){
+  .foot li a{padding-block:.55rem}
+  .foot .big,.foot a[href^="mailto:"]{display:inline-block;padding-block:.55rem}
+  .foot .big+br{display:none}
+  .foot .big{display:block}
+  .reach .big{padding-block:.3rem}
+  .live .rail button{position:relative}
+  .live .rail button::before{content:"";position:absolute;inset:-.55rem 0}
+}
+@media (max-width:22rem){.hero h1{font-size:2.3rem}.hero .wrap{padding-bottom:1.5rem}.hero .actions{gap:.6rem;margin-top:1.1rem}}
+/* phones held sideways: keep the hero, animations and menu within the short screen */
+@media (max-height:30rem) and (orientation:landscape){
+  .hero{height:max(18rem,100svh)}
+  .scene{left:0;transform:translateY(-50%);width:max(100%,calc(max(18rem,100svh)*1.875))}
+  .hero::after{background:linear-gradient(rgb(15 11 9/.6),transparent 24%),linear-gradient(75deg,rgb(15 11 9/.86) 5%,rgb(15 11 9/.5) 38%,transparent 62%)}
+  .hero .btn,.close .btn{flex:0 1 auto;min-height:2.75rem;padding-block:.55rem}
+  .close{min-height:14rem}
+  .hero .wrap{padding-bottom:1.4rem}
+  .hero h1{font-size:clamp(2.2rem,11svh,2.9rem)}.hero p{margin-top:.5rem}.hero .actions{margin-top:1rem}
+  .anatomy .stage,.live .stage{width:min(100%,calc((100svh - 9rem)*1.3333));margin-inline:auto}
+  .stage .ctl.pause,.anatomy .ctl.pause{left:auto;right:calc(100% + .6rem);white-space:nowrap}
+  .sheet nav{columns:2;column-gap:2rem}.sheet nav a{font-size:1.5rem;break-inside:avoid}
+}
+/* large monitors: line full-width blocks up with the logo and menu */
+@media (min-width:103rem){
+  .ph .txt{padding-left:calc(100% - 46rem)}
+  .ph .pic{margin-right:calc(100% - 46rem)}
+  .lap .panel{padding-left:calc(85.714% - 46rem)}
+  .lap.flip .panel{padding-left:clamp(1.5rem,13vw,14rem);padding-right:calc(85.714% - 46rem)}
+  .lap .pic{padding-right:calc(100% - 46rem)}
+  .lap.flip .pic{padding:0 0 0 calc(100% - 46rem)}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
