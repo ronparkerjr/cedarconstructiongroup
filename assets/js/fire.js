@@ -1,9 +1,7 @@
-// Live fire for the hardscaping photo. The photo's own flames are painted out of a small patch
+// Live fire for the fire pit photo (home hero and hardscaping). The photo's own flames are painted out of a small patch
 // and a simulated fire is drawn there instead. Without WebGL, or with reduced motion, the
 // original photo is left alone.
-(() => {
-  const glow = document.querySelector('.glow');
-  if (!glow || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+matchMedia('(prefers-reduced-motion:reduce)').matches || document.querySelectorAll('.glow,.scene').forEach(glow => {
   const photo = glow.querySelector('.on'), warm = glow.querySelector('.warm');
 
   // The patch, in photo pixels (the photo is 1717 x 916)
@@ -147,4 +145,4 @@ void main(){
 
   const ready = () => photo.decode().then(begin, () => {});
   photo.complete && photo.naturalWidth ? ready() : photo.addEventListener('load', ready, { once: true });
-})();
+});
