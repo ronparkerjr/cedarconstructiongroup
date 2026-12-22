@@ -62,11 +62,10 @@
   // Plays the build from bare ground to finished home, with a button on the picture.
   // onStep(n, t) runs on every frame: n is the current stage (0-4), t the exact position (0-5).
   // own is the stage to linger on, for pages about a single trade.
-  const player = (house, onStep, own = -1) => {
+  const player = (house, onStep, own = -1, paint = painter(house)) => {
     const UNIT = 2200;  // ms per stage
     const BUILD = .68;  // share of each stage spent building; the rest holds so it can be read
     const LINGER = 2000;  // extra ms on a picked stage, before carrying on
-    const paint = painter(house);
     const stage = document.createElement('div'), ctl = document.createElement('button');
     stage.className = 'stage'; house.replaceWith(stage);
     ctl.type = 'button'; ctl.innerHTML = '<i aria-hidden="true"></i><span></span>';
@@ -156,6 +155,27 @@
       l.classList.toggle('now', i === n && t < 5);
       l.style.setProperty('--p', clamp(t - i));
     }), links.findIndex(l => l.hasAttribute('aria-current')));
+  }
+
+  // Roofing page: the roof goes together layer by layer (drawn by roof.js)
+  const roof = $('.anatomy .roof');
+  if (roof && window.roofPainter) {
+    const paint = roofPainter(roof), rows = $$('.layers button');
+    if (calm) { paint(5); rows.forEach(b => { b.disabled = true; }); }
+    else {
+      const cap = document.createElement('p');
+      cap.className = 'cap'; cap.setAttribute('aria-hidden', 'true');
+      const play = player(roof, (n, t) => {
+        cap.textContent = t >= 5 ? 'The whole assembly' : `${n + 1}. ${$('b', rows[n]).textContent}`;
+        rows.forEach((b, i) => {
+          b.classList.toggle('on', i === n && t < 5);
+          b.style.setProperty('--p', clamp(t - i));
+          i === n && t < 5 ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
+        });
+      }, -1, paint);
+      roof.parentElement.prepend(cap);
+      rows.forEach((b, i) => b.addEventListener('click', () => play.jump(i)));
+    }
   }
 
   // Service-area map
