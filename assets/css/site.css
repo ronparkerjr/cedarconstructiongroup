@@ -79,9 +79,17 @@ p+p{margin-top:.85em}
 .sheet[open]{display:flex;flex-direction:column}
 .sheet-h{display:flex;justify-content:space-between;align-items:center}
 .sheet-h button{background:none;border:0;color:#fff;font:600 1rem var(--sans);padding:.8rem 0;min-width:44px}
-.sheet nav{margin-block:auto;padding-block:1.5rem}
-.sheet nav a{display:block;font:400 clamp(1.7rem,7.6vw,2.4rem)/1.2 var(--display);letter-spacing:-.025em;text-decoration:none;padding:.42rem 0}
-.sheet nav a[aria-current]{color:var(--timber)}
+/* same items, grouping, lettering and red underline as the desktop menu */
+.sheet nav{margin-block:1rem auto;padding-bottom:1.5rem}
+.sheet nav a,.sheet summary{display:flex;align-items:center;min-height:3.1rem;font:500 1.3rem/1.3 var(--sans);text-decoration:none;cursor:pointer}
+.sheet nav [aria-current]{text-decoration:underline;text-decoration-color:#f0434a;text-decoration-thickness:2px;text-underline-offset:.45em}
+.sheet summary{list-style:none;gap:.7em}
+.sheet summary::-webkit-details-marker{display:none}
+.sheet summary::after{content:"";width:.42em;height:.42em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.15em) rotate(45deg);transition:transform .25s}
+.sheet [open]>summary::after{transform:translateY(.1em) rotate(225deg)}
+.sheet details div{margin:0 0 .6rem .15rem;padding-left:1.15rem;border-left:1px solid #54483f}
+.sheet details a{min-height:2.75rem;font-size:1.1rem;color:#e7decf}
+.sheet nav+.tel{border-top:1px solid #3c322b;padding-top:1.3rem}
 .sheet .tel{font-size:1.6rem;margin-bottom:1.1rem;text-decoration:none}
 
 /* social links */
@@ -489,7 +497,7 @@ legend{font:400 clamp(1.25rem,1.7vw,1.5rem)/1.3 var(--display);letter-spacing:-.
   .hero h1{font-size:clamp(2.2rem,11svh,2.9rem)}.hero p{margin-top:.5rem}.hero .actions{margin-top:1rem}
   .anatomy .stage,.live .stage{width:min(100%,calc((100svh - 9rem)*1.3333));margin-inline:auto}
   .stage .ctl.pause,.anatomy .ctl.pause{left:auto;right:calc(100% + .6rem);white-space:nowrap}
-  .sheet nav{columns:2;column-gap:2rem}.sheet nav a{font-size:1.5rem;break-inside:avoid}
+  .sheet nav{columns:2;column-gap:2rem}.sheet nav a,.sheet summary{min-height:2.75rem;break-inside:avoid}.sheet details{break-inside:avoid}
 }
 /* large monitors: line full-width blocks up with the logo and menu */
 @media (min-width:103rem){
