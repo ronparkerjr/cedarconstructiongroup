@@ -157,23 +157,23 @@
     }), links.findIndex(l => l.hasAttribute('aria-current')));
   }
 
-  // Roofing page: the roof goes together layer by layer (drawn by roof.js)
-  const roof = $('.anatomy .roof');
-  if (roof && window.roofPainter) {
-    const paint = roofPainter(roof), rows = $$('.layers button');
+  // Roofing and renovations: a cutaway that goes together step by step (drawn by roof.js or kitchen.js)
+  const art = $('.anatomy canvas'), painterFor = window.roofPainter || window.kitchenPainter;
+  if (art && painterFor) {
+    const paint = painterFor(art), rows = $$('.layers button');
     if (calm) { paint(5); rows.forEach(b => { b.disabled = true; }); }
     else {
       const cap = document.createElement('p');
       cap.className = 'cap'; cap.setAttribute('aria-hidden', 'true');
-      const play = player(roof, (n, t) => {
-        cap.textContent = t >= 5 ? 'The whole assembly' : `${n + 1}. ${$('b', rows[n]).textContent}`;
+      const play = player(art, (n, t) => {
+        cap.textContent = t >= 5 ? art.dataset.done : `${n + 1}. ${$('b', rows[n]).textContent}`;
         rows.forEach((b, i) => {
           b.classList.toggle('on', i === n && t < 5);
           b.style.setProperty('--p', clamp(t - i));
           i === n && t < 5 ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
         });
       }, -1, paint);
-      roof.parentElement.prepend(cap);
+      art.parentElement.prepend(cap);
       rows.forEach((b, i) => b.addEventListener('click', () => play.jump(i)));
     }
   }
