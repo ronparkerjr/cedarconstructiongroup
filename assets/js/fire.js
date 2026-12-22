@@ -143,6 +143,6 @@ void main(){
     cv.addEventListener('webglcontextlost', () => { seen = false; cv.remove(); warm.style.cssText = ''; });
   };
 
-  const ready = () => photo.decode().then(begin, () => {});
-  photo.complete && photo.naturalWidth ? ready() : photo.addEventListener('load', ready, { once: true });
+  // Start on load, not decode(): the browser can hold decode() back for seconds on a busy page
+  photo.complete && photo.naturalWidth ? begin() : photo.addEventListener('load', begin, { once: true });
 });
