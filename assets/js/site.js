@@ -53,7 +53,7 @@
       const ctl = document.createElement('button');
       ctl.type = 'button'; ctl.className = 'ctl'; rail.append(ctl);
 
-      const UNIT = 2900;  // ms per stage
+      const UNIT = 2200;  // ms per stage
       const BUILD = .68;  // share of each stage spent building; the rest holds so it can be read
       let t = 0, stop = 5, playing = true, seen = false, over = false, raf = 0, prev = 0;
 
