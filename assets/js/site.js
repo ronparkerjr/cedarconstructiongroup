@@ -10,6 +10,17 @@
 
   // Menus
   const drop = $('.nav details');
+  // Mouse: opens on hover, with a short grace period on leaving. Touch and keyboard still press to toggle.
+  let hover = false, leave = 0;
+  drop.addEventListener('pointerenter', e => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(leave); hover = drop.open = true;
+  });
+  drop.addEventListener('pointerleave', e => {
+    if (e.pointerType !== 'mouse') return;
+    hover = false; leave = setTimeout(() => { drop.open = false; }, 220);
+  });
+  $('summary', drop).addEventListener('click', e => { if (hover && e.detail) e.preventDefault(); });
   document.addEventListener('click', e => { if (!drop.contains(e.target)) drop.open = false; });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && drop.open) { drop.open = false; $('summary', drop).focus(); }
