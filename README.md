@@ -15,9 +15,13 @@ Plain HTML, CSS and JavaScript. There is no build step: edit a file, push to `ma
 - `sitemap.xml` lists the pages, `robots.txt` welcomes search engines and AI assistants, and `llms.txt` is a plain-text summary for AI tools.
 - The Google rating is left out of the structured data on purpose. Google does not allow a business to mark up reviews of itself.
 
+## Contact form
+
+The form on `contact.html` is delivered by [FormSubmit](https://formsubmit.co) to info@cedarconstructiongroup.com. The first request triggers a confirmation email to that inbox. FormSubmit keeps submissions for 30 days.
+
 ## Before launch
 
 - Run `python launch.py`. It removes the `noindex` tag from every page except the 404 page and points the sharing image at the final domain.
 - Redirect the old addresses. `_redirects` does this on Netlify and Cloudflare Pages. Elsewhere, set them up by hand: `/about-us` to `/about.html`, `/home-renovations` to `/renovations.html`, `/home-projects` to `/custom-homes.html`, `/excavation-&-earthwork` to `/excavation.html`. Also check that `/roofing`, `/hardscaping` and `/contact` still open.
-- Connect the contact form: create a form with a service such as Formspree and paste its address into `data-endpoint` in `contact.html`. Until then the form opens a pre-filled email.
+- Send one test request from the contact form on the final domain. FormSubmit may email info@cedarconstructiongroup.com to confirm the new address, and requests are not delivered until someone clicks the link in that email.
 - Submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.

@@ -198,8 +198,8 @@
     });
   }
 
-  // Contact form. Set data-endpoint on the form to send through a form service;
-  // while it is empty, submitting opens a pre-filled email instead.
+  // Contact form. data-endpoint is the FormSubmit address that emails each request;
+  // if it is ever left empty, submitting opens a pre-filled email instead.
   const form = $('.ask');
   if (form) {
     const done = $('.done'), btn = $('.btn', form), status = $('.status', form), endpoint = form.dataset.endpoint;
@@ -246,25 +246,31 @@
       const bad = req.filter(el => !check(el));
       if (bad.length) { bad[0].focus(); return; }
       const data = new FormData(form);
-      if (data.get('_gotcha')) return;
-      const rows = [...data].filter(([k, v]) => k[0] !== '_' && v.trim()).map(([k, v]) => [k === 'Updates' ? 'Email list' : k, v]);
+      if (data.get('_honey')) return;
+      const rows = [...data].filter(([k, v]) => k[0] !== '_' && v.trim()).map(([k, v]) => [{ Updates: 'Email list', email: 'Email' }[k] || k, v]);
       const subject = `Project inquiry: ${data.get('Type of project')}`;
       const first = data.get('Name').trim().split(/\s+/)[0];
 
+      const mail = `mailto:info@cedarconstructiongroup.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(rows.map(r => r.join(': ')).join('\r\n'))}`;
+
       if (!endpoint) {
-        location.href = `mailto:info@cedarconstructiongroup.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(rows.map(r => r.join(': ')).join('\r\n'))}`;
+        location.href = mail;
         finish('One last step', 'Your email app should now be open with these details filled in. Press send there and we’ll have your request.', rows);
         return;
       }
-      data.append('subject', subject);
+      data.set('_subject', subject);
       btn.disabled = true; btn.textContent = 'Sending…';
       try {
         const r = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-        if (!r.ok) throw new Error(r.status);
+        // FormSubmit can answer 200 without delivering, so trust only its success flag
+        const reply = await r.json();
+        if (!r.ok || String(reply.success) !== 'true') throw new Error(reply.message || r.status);
         finish(`Thank you, ${first}`, 'Your request is on its way to our team. Here is what you sent.', rows);
         form.reset(); tried = false;
       } catch {
-        status.textContent = 'Your request didn’t send. Your details are still here, so please try again, or call (207) 558-8524.';
+        const a = document.createElement('a');
+        a.href = mail; a.textContent = 'send it by email';
+        status.replaceChildren('Your request didn’t send. Your details are still here. Please try again, ', a, ', or call (207) 558-8524.');
       }
       btn.disabled = false; btn.textContent = 'Send your request';
     });
