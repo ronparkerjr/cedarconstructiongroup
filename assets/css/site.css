@@ -163,17 +163,8 @@ p+p{margin-top:.85em}
 .js .glow:not(.lit) .on{--a:0%;--b:0%;--c:0%;--d:0%;--e:0%}
 .fire{position:absolute;inset:0;pointer-events:none;transition:opacity 1.2s .5s}
 .js .glow:not(.lit) .fire{opacity:0}
-.flame{position:absolute;inset:0;background:url(../img/farmhouse-twilight.webp) 0 0/100% 100%;-webkit-mask:radial-gradient(ellipse 2.1% 5.4% at 43.7% 77.6%,#000 45%,transparent);mask:radial-gradient(ellipse 2.1% 5.4% at 43.7% 77.6%,#000 45%,transparent);transform-origin:43.7% 81%;animation:lick 1.9s infinite ease-in-out}
-.flame.b{-webkit-mask-image:radial-gradient(ellipse 2.1% 5.4% at 46.4% 77.6%,#000 45%,transparent);mask-image:radial-gradient(ellipse 2.1% 5.4% at 46.4% 77.6%,#000 45%,transparent);transform-origin:46.4% 81%;animation-duration:1.5s;animation-delay:-.7s}
+.flames{position:absolute;left:40.769%;top:67.686%;width:7.571%;height:14.192%}
 .warm{position:absolute;left:44.8%;top:78%;width:38%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgb(255 160 60/.4),rgb(255 120 30/.13) 50%,transparent);mix-blend-mode:screen;animation:flick 3.7s infinite}
-.ember{position:absolute;left:44.6%;top:76%;width:max(9px,.75%);aspect-ratio:1;background:radial-gradient(closest-side,#fff3d0 24%,rgb(255 150 50/.8) 42%,transparent);opacity:0;animation:ember 4.6s infinite ease-out}
-.ember:nth-of-type(5){left:43.6%;--x:-1.1rem;animation-delay:-1.3s;animation-duration:5.4s}
-.ember:nth-of-type(6){left:46%;--x:1.5rem;animation-delay:-2.6s}
-.ember:nth-of-type(7){left:45.2%;--x:-.5rem;animation-delay:-3.5s;animation-duration:6.1s}
-.ember:nth-of-type(8){left:46.6%;--x:.4rem;animation-delay:-.6s;animation-duration:5s}
-.ember:nth-of-type(9){left:43.9%;--x:1.9rem;animation-delay:-4.4s;animation-duration:6.8s}
-@keyframes lick{0%,100%{transform:none;filter:none}22%{transform:scale(.97,1.16) skewX(-3deg);filter:brightness(1.12)}45%{transform:scale(1.03,.95) skewX(2deg)}68%{transform:scale(.96,1.22) skewX(4deg);filter:brightness(1.18)}84%{transform:scale(1.02,1.04) skewX(-2deg)}}
-@keyframes ember{0%{opacity:0;transform:none}12%{opacity:1}75%{opacity:.8}100%{opacity:0;transform:translate(var(--x,.8rem),-8rem)}}
 
 .pic{overflow:hidden}
 
@@ -393,6 +384,6 @@ legend{font:400 clamp(1.25rem,1.7vw,1.5rem)/1.3 var(--display);letter-spacing:-.
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
   .scene .on{--lit:105%}
-  .flame,.ember{display:none}.warm{animation:none}
+  .warm{animation:none}
   .js .pic:not(.ph .pic) img{clip-path:none;scale:1}
 }
