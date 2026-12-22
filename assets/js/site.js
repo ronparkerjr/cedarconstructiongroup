@@ -157,8 +157,8 @@
     }), links.findIndex(l => l.hasAttribute('aria-current')));
   }
 
-  // Roofing and renovations: a cutaway that goes together step by step (drawn by roof.js or kitchen.js)
-  const art = $('.anatomy canvas'), painterFor = window.roofPainter || window.kitchenPainter;
+  // Roofing, renovations and hardscaping: a cutaway that goes together step by step (drawn by roof.js, kitchen.js or patio.js)
+  const art = $('.anatomy canvas'), painterFor = window.roofPainter || window.kitchenPainter || window.patioPainter;
   if (art && painterFor) {
     const paint = painterFor(art), rows = $$('.layers button');
     if (calm) { paint(5); rows.forEach(b => { b.disabled = true; }); }

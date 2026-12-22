@@ -272,11 +272,7 @@ p+p{margin-top:.85em}
 .sec:not(.dark)+.where{padding-top:0;margin-top:calc(var(--gap)*-.35)}
 .where .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,7rem);align-items:center}
 .where p{margin-block:.8rem 1rem}
-/* The house sits straight under the section heading, with the steps and stages beside it */
-.join .wrap{align-items:start}.side-a{position:sticky;top:6.5rem}.join .phase p{margin-block:.3rem 0}.join .phase{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));column-gap:1.8rem}
-.side-a .stage,.side-a>.house{margin-top:clamp(1rem,1.6vw,1.75rem)}
-.side-b>div{margin-top:clamp(1.5rem,2.4vw,2.5rem)}
-/* Roofing and renovations: cutaway drawing with its steps listed beside it */
+/* Roofing, renovations and hardscaping: cutaway drawing with its steps listed beside it */
 .anatomy .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(2rem,5vw,5.5rem);align-items:start}
 .anatomy canvas{display:block;width:100%;height:auto}
 .anatomy .stage{width:100%;margin-top:clamp(.75rem,1.4vw,1.5rem)}
@@ -284,6 +280,7 @@ p+p{margin-top:.85em}
 .anatomy .ctl{left:0;bottom:0}
 .anatomy .cap{display:none}
 .anatomy.side{padding-top:0}.side .wrap{align-items:center}.side .stage{margin-top:0}.side h2+p{margin-top:.8rem}
+.tall .wrap{align-items:center}.tall .layers{margin-top:0}.tall .layers button{padding:clamp(.75rem,1.05vw,1.15rem) 0;font-size:1.05rem}.tall .layers b{font-size:clamp(1.25rem,1.5vw,1.5rem);margin-bottom:.2rem}
 .layers{margin-top:1.4rem;border-top:1px solid var(--line);counter-reset:l}
 .layers button{position:relative;display:grid;grid-template-columns:2.2rem 1fr;width:100%;padding:.6rem 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:1rem;line-height:1.4;text-align:left;cursor:pointer;transition:color .3s}
 .layers button::before{counter-increment:l;content:counter(l);grid-row:1/3;font:400 1.35rem/1.15 var(--display);color:var(--red)}
@@ -380,8 +377,6 @@ legend{font:400 clamp(1.25rem,1.7vw,1.5rem)/1.3 var(--display);letter-spacing:-.
   .intro,.anatomy .wrap,.reviews,.area .wrap,.cols,.cols.even,.contact,.where .wrap,.quote .wrap{display:grid;grid-template-columns:minmax(0,1fr)}
   .intro h2,.intro div{grid-column:1}
   .cols .stick{position:static}
-  .join .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0}.side-a,.side-b{display:contents}
-  .side-a h2{order:1}.side-b .phase{order:2;margin-top:1.5rem}.side-a .stage,.side-a>.house{order:3;margin-top:calc(var(--gap)*.65)}.side-b>div{order:4;margin-top:2rem}
   .fill .pic{flex:none;min-height:0;aspect-ratio:16/10}
   .lap,.lap.flip{display:flex;flex-direction:column;align-items:stretch}
   .lap .pic,.lap.flip .pic{order:-1;padding:0 var(--gut);margin-bottom:-2.5rem}
