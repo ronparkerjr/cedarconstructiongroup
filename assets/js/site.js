@@ -86,7 +86,7 @@
     const tick = now => {
       raf = 0;
       if (!playing || !seen) return;
-      const real = now - prev, dt = Math.min(100, real);
+      const real = Math.max(0, now - prev), dt = Math.min(100, real);  // a frame can be stamped just before the click
       prev = now;
       if (!over) {
         const next = t + dt / UNIT;
@@ -157,8 +157,8 @@
     }), links.findIndex(l => l.hasAttribute('aria-current')));
   }
 
-  // Roofing, renovations and hardscaping: a cutaway that goes together step by step (drawn by roof.js, kitchen.js or patio.js)
-  const art = $('.anatomy canvas'), painterFor = window.roofPainter || window.kitchenPainter || window.patioPainter;
+  // Roofing, renovations, hardscaping and excavation: a cutaway that goes together step by step (drawn by roof.js, kitchen.js, patio.js or dig.js)
+  const art = $('.anatomy canvas'), painterFor = window.roofPainter || window.kitchenPainter || window.patioPainter || window.digPainter;
   if (art && painterFor) {
     const paint = painterFor(art), rows = $$('.layers button');
     if (calm) { paint(5); rows.forEach(b => { b.disabled = true; }); }
