@@ -454,6 +454,19 @@ legend{font:400 clamp(1.25rem,1.7vw,1.5rem)/1.3 var(--display);letter-spacing:-.
   .art-scroll{overflow-x:auto;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut)}
   .section-art{width:52rem;max-width:none}
 }
+/* page topic above the heading */
+.kick{display:block;font:600 1rem/1.4 var(--sans);letter-spacing:0;color:var(--red-deep);margin-bottom:.8rem}
+/* questions */
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq.linen details{border-color:#c5b69f}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:.95rem 0;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:.6rem;height:.6rem;margin-right:.3rem;border:solid var(--red);border-width:0 2px 2px 0;transform:translateY(-.15rem) rotate(45deg);transition:transform .25s}
+.faq [open] summary::after{transform:translateY(.15rem) rotate(225deg)}
+.faq h3{font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.25}
+.faq summary:hover h3{color:var(--red-deep)}
+.faq details p{padding-bottom:1.2rem;max-width:62ch;overflow-wrap:anywhere}
+.lap:has(+.faq){margin-bottom:var(--gap)}
 /* comfortable tap areas on tablets and phones */
 @media (max-width:72rem){
   .foot li a{padding-block:.55rem}

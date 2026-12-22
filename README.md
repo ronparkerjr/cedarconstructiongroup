@@ -9,8 +9,15 @@ Plain HTML, CSS and JavaScript. There is no build step: edit a file, push to `ma
 - `assets/js/site.js`: menu, house-drawing animation, map and contact form.
 - `assets/img`, `assets/fonts`: images and self-hosted fonts (Besley and Instrument Sans, SIL Open Font License).
 
+## Search and AI assistants
+
+- Each page has its own title, description, canonical address, questions section and structured data (the `application/ld+json` block in the head). If you change a question, the hours, the phone number or the towns on a page, change them in that block and in `llms.txt` too.
+- `sitemap.xml` lists the pages, `robots.txt` welcomes search engines and AI assistants, and `llms.txt` is a plain-text summary for AI tools.
+- The Google rating is left out of the structured data on purpose. Google does not allow a business to mark up reviews of itself.
+
 ## Before launch
 
-- Remove the `noindex` meta tag from each page and update `robots.txt`.
+- Run `python launch.py`. It removes the `noindex` tag from every page except the 404 page and points the sharing image at the final domain.
+- Redirect the old addresses. `_redirects` does this on Netlify and Cloudflare Pages. Elsewhere, set them up by hand: `/about-us` to `/about.html`, `/home-renovations` to `/renovations.html`, `/home-projects` to `/custom-homes.html`, `/excavation-&-earthwork` to `/excavation.html`. Also check that `/roofing`, `/hardscaping` and `/contact` still open.
 - Connect the contact form: create a form with a service such as Formspree and paste its address into `data-endpoint` in `contact.html`. Until then the form opens a pre-filled email.
-- Point the `og:image` address at the final domain.
+- Submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
