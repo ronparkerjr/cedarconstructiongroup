@@ -279,7 +279,7 @@ p+p{margin-top:.85em}
 .anatomy .build{position:sticky;top:6.5rem}
 .anatomy .ctl{left:0;bottom:0}
 .anatomy .cap{display:none}
-.anatomy.side{padding-top:0}.side .wrap{align-items:center}.side .stage{margin-top:0}.side h2+p{margin-top:.8rem}
+.sec+.anatomy.side{padding-top:0}.side .wrap{align-items:center}.side .stage{margin-top:0}.side h2+p{margin-top:.8rem}
 .tall .wrap{align-items:center}.tall .layers{margin-top:0}.tall .layers button{padding:clamp(.75rem,1.05vw,1.15rem) 0;font-size:1.05rem}.tall .layers b{font-size:clamp(1.25rem,1.5vw,1.5rem);margin-bottom:.2rem}
 .layers{margin-top:1.4rem;border-top:1px solid var(--line);counter-reset:l}
 .layers button{position:relative;display:grid;grid-template-columns:2.2rem 1fr;width:100%;padding:.6rem 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:1rem;line-height:1.4;text-align:left;cursor:pointer;transition:color .3s}
