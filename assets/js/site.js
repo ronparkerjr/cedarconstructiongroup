@@ -24,6 +24,10 @@
   }), { threshold: .12 });
   $$('.pic').forEach(p => io.observe(p));
 
+  // Home hero: once the lights are on, drop the mask so the full photo always shows
+  const lights = $('.scene .on');
+  if (lights) setTimeout(() => { lights.style.animation = 'none'; lights.style.webkitMaskImage = lights.style.maskImage = 'none'; }, 3400);
+
   // House drawing. p runs 0–5: one unit per service, in the order a house is built.
   const painter = svg => {
     const parts = $$('[data-fx]', svg).map(el => ({ el, fx: el.dataset.fx, a: +el.dataset.a, b: +el.dataset.b, last: -1 }));
